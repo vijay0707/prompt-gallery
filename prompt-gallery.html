@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Coding Prompt Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0c0b;
+    --bg-card: #16140f;
+    --bg-card-hover: #1d1a13;
+    --ink: #f4efe4;
+    --ink-dim: #a8a08d;
+    --ink-faint: #6b6555;
+    --line: #2a2620;
+    --line-bright: #3d382e;
+    --accent: #e8a13c;
+    --accent-soft: #4a3a1c;
+    --copy-ok: #6fbf73;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(circle at 15% 0%, rgba(232,161,60,0.06) 0%, transparent 45%);
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Header ---------- */
+  header {
+    padding: 72px 0 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+    margin-bottom: 22px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede {
+    font-size: 17px;
+    color: var(--ink-dim);
+    max-width: 60ch;
+  }
+  .lede code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13,12,11,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .controls-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .search {
+    position: relative;
+    flex: 1 1 280px;
+    min-width: 220px;
+  }
+  .search input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--line-bright);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 11px 14px 11px 40px;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search input:focus { border-color: var(--accent); }
+  .search input::placeholder { color: var(--ink-faint); }
+  .search svg {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; stroke: var(--ink-faint);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+    background: transparent;
+    border: 1px solid var(--line-bright);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .chip.active {
+    background: var(--accent);
+    color: #1a1206;
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ---------- Section ---------- */
+  .section { padding: 52px 0 8px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    border-left: 3px solid var(--accent);
+    padding-left: 18px;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .section-head p {
+    color: var(--ink-dim);
+    font-size: 15px;
+  }
+
+  /* ---------- Grid + Cards ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.18s, transform 0.18s, background 0.18s;
+  }
+  .card:hover {
+    border-color: var(--line-bright);
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-soft);
+    padding: 4px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .usewhen {
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-bottom: 18px;
+    flex-grow: 1;
+  }
+  .usewhen strong {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .prompt-box {
+    position: relative;
+    background: #0a0908;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    margin-top: auto;
+  }
+  .prompt-box pre {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.62;
+    color: #cbc3b0;
+    padding: 16px 16px 14px;
+    max-height: 168px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .prompt-box pre::-webkit-scrollbar { width: 7px; }
+  .prompt-box pre::-webkit-scrollbar-thumb { background: var(--line-bright); border-radius: 4px; }
+  .prompt-box pre b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .copy-btn {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 0 0 9px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .copy-btn.copied { color: var(--copy-ok); }
+  .copy-btn svg { width: 14px; height: 14px; }
+
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    display: none;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding: 36px 0 60px;
+    color: var(--ink-faint);
+    font-size: 13px;
+    font-family: var(--font-mono);
+  }
+  footer b { color: var(--ink-dim); font-weight: 500; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    header { padding: 48px 0 32px; }
+    .count { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Team Prompt Library · AI-Assisted Coding</div>
+    <h1>Prompts that turn your <em>codebase</em> into shared knowledge.</h1>
+    <p class="lede">A curated set of reusable prompts for documentation, code quality, and everyday speed. Replace the <code>{placeholders}</code> with your specifics, paste into your assistant, and ship. Search or filter below.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="search" type="text" placeholder="Search prompts… (e.g. tests, architecture, review)" autocomplete="off">
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+
+<main class="wrap" id="gallery"></main>
+<div class="empty" id="empty">No prompts match — try a different term or clear the filter.</div>
+
+<footer>
+  <div class="wrap">
+    <b>Tip:</b> good shared prompts pin the output format. Keep this gallery in version control and let teammates contribute prompts that worked well.
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  {
+    cat: "Documentation & Knowledge",
+    title: "Architecture Overview",
+    usewhen: "You need a system-level map of an unfamiliar or evolving codebase.",
+    prompt: `Analyze this codebase and produce an ARCHITECTURE.md document.
+
+Cover, in this order:
+1. System purpose — what this software does, in 3 sentences.
+2. High-level components — each major module/service, its responsibility, one line each.
+3. Data flow — trace how a typical request or job moves through the system.
+4. Key boundaries — where the system talks to databases, queues, external APIs.
+5. Dependency notes — critical libraries and why they're load-bearing.
+6. A text-based component diagram (ASCII or Mermaid).
+
+Be precise and cite file paths. Do not invent components you cannot find. Flag anything ambiguous in a "Open questions" section at the end.`
+  },
+  {
+    cat: "Documentation & Knowledge",
+    title: "Service Playbook",
+    usewhen: "A single service needs a runbook for local dev and on-call.",
+    prompt: `Create a PLAYBOOK.md for the service in {path or current directory}.
+
+Include:
+- What it does and who depends on it.
+- How to run it locally (commands, prerequisites).
+- Required environment variables and config, with safe example values.
+- How to run its tests.
+- Common failure modes and how to diagnose each.
+- On-call: top 3 alerts that fire for this service and the first response steps.
+
+Pull real values from the code and config files. Mark anything you had to guess with TODO.`
+  },
+  {
+    cat: "Documentation & Knowledge",
+    title: "Subsystem Explainer",
+    usewhen: "Onboarding someone into one specific directory or module.",
+    prompt: `Explain the subsystem in {path} as if onboarding a new engineer who knows the language but not this codebase.
+
+Structure:
+- The one-paragraph mental model — what abstraction this code is really implementing.
+- The main entry points and what calls them.
+- The 3–5 files that matter most, and why.
+- A walked example: pick one realistic operation and trace it step by step through the code.
+- Gotchas and non-obvious conventions a newcomer would trip on.
+
+Prioritize clarity over completeness. Use file:line references.`
+  },
+  {
+    cat: "Documentation & Knowledge",
+    title: "API Reference",
+    usewhen: "You want generated, example-rich docs for your endpoints.",
+    prompt: `Scan the codebase for all public API endpoints / RPC handlers and generate API reference documentation.
+
+For each endpoint document:
+- Method + path (or RPC name).
+- Purpose, one line.
+- Request parameters / body schema with types.
+- Response shape with types.
+- Auth requirements.
+- A concrete example request and response.
+
+Group by resource. Derive everything from the actual handler and schema code — do not fabricate fields. List any endpoint you found but couldn't fully resolve.`
+  },
+  {
+    cat: "Documentation & Knowledge",
+    title: "ADR Drafter",
+    usewhen: "A design decision or notable change needs a recorded rationale.",
+    prompt: `Write an Architecture Decision Record for the following decision: {describe the decision or point at the diff/PR}.
+
+Use this template:
+- Title and date.
+- Status: Proposed.
+- Context: the forces and constraints that led here.
+- Decision: what we are doing, stated plainly.
+- Consequences: positive, negative, and follow-ups created.
+- Alternatives considered: at least two, with why they were rejected.
+
+Keep it under one page. Base "Context" on what's actually in the code, not assumptions.`
+  },
+  {
+    cat: "Documentation & Knowledge",
+    title: "Inline Doc Pass",
+    usewhen: "Public functions/classes are missing docstrings or comments.",
+    prompt: `Add documentation comments to {file or directory} WITHOUT changing any logic.
+
+Rules:
+- Add docstrings/JSDoc/equivalent to every public function, class, and exported symbol that lacks one.
+- Describe what, parameters, return value, and notable side effects or errors raised.
+- Add a brief comment only where the code's intent is genuinely non-obvious — do not narrate obvious lines.
+- Do not reformat, rename, or restructure anything else.
+
+Show the changes as a diff and confirm no behavior changed.`
+  },
+  {
+    cat: "Documentation & Knowledge",
+    title: "Changelog From Diff",
+    usewhen: "You need release notes from a commit range or diff.",
+    prompt: `Generate release notes from the changes between {ref A} and {ref B} (or from the provided diff).
+
+Group entries under: Added, Changed, Fixed, Deprecated, Removed, Security.
+Write each entry for a reader who uses the software but doesn't read the code — outcome-focused, no internal jargon.
+Omit purely internal refactors unless they change behavior or performance.
+Flag any change that looks user-breaking with a ⚠ prefix.`
+  },
+
+  {
+    cat: "Code Quality & Consistency",
+    title: "PR Review",
+    usewhen: "Every pull request, before a human reviewer spends time.",
+    prompt: `Review this change as a senior engineer. Be specific and actionable, not generic.
+
+Check for:
+- Correctness: logic errors, unhandled edge cases, off-by-one, null/empty handling.
+- Failure modes: what happens on error, timeout, partial failure, retry.
+- Security: input validation, authz, secrets, injection.
+- Tests: is the change adequately tested? What's missing?
+- Consistency: does it match conventions already present in this codebase?
+- Clarity: naming, dead code, complexity that could be simplified.
+
+For each finding give: file:line, severity (blocker/should-fix/nit), and a concrete suggested fix. End with a one-line overall verdict.`
+  },
+  {
+    cat: "Code Quality & Consistency",
+    title: "Security Review",
+    usewhen: "Security-sensitive code or a pre-release hardening pass.",
+    prompt: `Perform a focused security review of {file, directory, or diff}.
+
+Look specifically for:
+- Injection (SQL, command, template, deserialization).
+- Broken or missing authn/authz checks.
+- Hardcoded secrets, keys, or credentials.
+- Unsafe handling of user input and file paths.
+- Sensitive data in logs or error messages.
+- Insecure defaults and missing validation at trust boundaries.
+
+For each issue: severity, the vulnerable file:line, why it's exploitable, and the remediation. If you find nothing in a category, say so explicitly. Do not speculate beyond the code shown.`
+  },
+  {
+    cat: "Code Quality & Consistency",
+    title: "Performance Review",
+    usewhen: "A hot path is slow, or before scaling something up.",
+    prompt: `Analyze {file/function/path} for performance problems.
+
+Hunt for:
+- N+1 queries and queries inside loops.
+- Unnecessary allocations, copies, or repeated work.
+- Blocking/synchronous calls on a hot or async path.
+- Missing indexes implied by query patterns.
+- Algorithmic complexity that won't scale with input size.
+
+Rank findings by likely impact. For each: the problem, the file:line, an estimate of why it matters, and the fix. Don't micro-optimize cold paths — call those out as low priority.`
+  },
+  {
+    cat: "Code Quality & Consistency",
+    title: "Conform to Conventions",
+    usewhen: "Bringing new or legacy code in line with house style.",
+    prompt: `Make {file or directory} conform to the conventions already used elsewhere in this codebase.
+
+First, infer the conventions by reading neighboring code: naming, error handling, logging, file structure, import ordering, comment style.
+Then, summarize the conventions you detected (so I can confirm them).
+Then apply them to the target, as a diff, changing only what's needed for consistency — no logic changes.
+
+If the existing codebase is itself inconsistent, note the conflict and pick the most common pattern.`
+  },
+  {
+    cat: "Code Quality & Consistency",
+    title: "Find the Bug",
+    usewhen: "You have a failing test, stack trace, or repro and need root cause.",
+    prompt: `Here is a bug: {paste the failing test output, stack trace, or describe the incorrect behavior}.
+
+Do this:
+1. State your leading hypothesis for the root cause and your confidence.
+2. Identify the exact file:line(s) responsible and explain the faulty logic.
+3. Explain why it produces this specific symptom.
+4. Propose the minimal correct fix as a diff.
+5. Note any other places in the codebase with the same latent bug.
+
+Do not propose a fix until you can explain the mechanism. If you're unsure, say what you'd add to confirm it.`
+  },
+  {
+    cat: "Code Quality & Consistency",
+    title: "Safe Refactor",
+    usewhen: "Restructuring code where behavior must not change.",
+    prompt: `Refactor {target} for {readability / reduced duplication / testability — pick one}.
+
+Hard constraints:
+- Externally observable behavior must not change.
+- Public signatures stay stable unless I approve a change.
+
+Deliver:
+1. A short plan of the refactor steps before touching code.
+2. The refactor as a diff.
+3. A verification checklist: exactly what I should run/check to confirm behavior is unchanged.
+4. Any risk areas where behavior could subtly differ.`
+  },
+  {
+    cat: "Code Quality & Consistency",
+    title: "Dead Code Finder",
+    usewhen: "Periodic cleanup, or before a big refactor.",
+    prompt: `Scan {path or whole repo} for likely dead code: unused functions, unreachable branches, unreferenced files, exports nothing imports.
+
+For each candidate report: what it is, file:line, and the evidence it's unused (e.g. no references found).
+Rank by confidence (high/medium/low) — flag anything that could be reached via reflection, dynamic dispatch, framework magic, or external callers as LOW confidence and explain why.
+Do not delete anything. Output a review list only.`
+  },
+
+  {
+    cat: "Everyday Speed",
+    title: "Commit & PR Writer",
+    usewhen: "You've made changes and need a clean message and PR body.",
+    prompt: `From the staged changes (or this diff), write:
+
+1. A commit message: imperative subject ≤ 60 chars, then a body explaining the why, not the what.
+2. A PR description with: Summary (2–3 sentences), What changed (bullets), Why, How to test, and any risks or follow-ups.
+
+Match the tone of recent commits/PRs in this repo if you can see them. Be honest about scope — don't oversell.`
+  },
+  {
+    cat: "Everyday Speed",
+    title: "Test Generation",
+    usewhen: "A function or file needs unit tests with real edge cases.",
+    prompt: `Write tests for {file or function}.
+
+Requirements:
+- Use the test framework and patterns already present in this repo (detect them first).
+- Cover: the happy path, boundary values, empty/null inputs, error paths, and one realistic complex case.
+- Name tests so the expected behavior is readable from the test name alone.
+- No flaky constructs (no real sleeps, no network, no shared mutable state).
+
+List the cases you're covering before the code, and call out any behavior that's untestable as written and why.`
+  },
+  {
+    cat: "Everyday Speed",
+    title: "Trace This Request",
+    usewhen: "You need to understand a flow end-to-end fast.",
+    prompt: `Trace what happens, end to end, when {a specific user action or API call} occurs.
+
+Follow the actual call path through the code: entry point → each function/layer it passes through → data stores or external calls it touches → what gets returned.
+Present it as an ordered list with file:line at each hop.
+Note where the path branches and what decides the branch.
+End with the 2–3 places most likely to break in this flow.`
+  },
+  {
+    cat: "Everyday Speed",
+    title: "Where Do I Change X?",
+    usewhen: "You know the feature but not where it lives.",
+    prompt: `I need to implement / change: {describe the feature or fix}.
+
+Tell me:
+- The exact file(s) and function(s) I should modify, with file:line.
+- Why that's the right place (what currently handles the nearest behavior).
+- Anything I'll also need to touch for it to work end to end (config, tests, callers, migrations).
+- The smallest viable change vs. the "done properly" version.
+
+Don't write the implementation yet — just give me the map and the plan.`
+  },
+  {
+    cat: "Everyday Speed",
+    title: "Debugging Assistant",
+    usewhen: "Something's broken and you want a structured attack, not guesses.",
+    prompt: `I'm debugging: {describe the symptom and what you've tried}.
+
+Drive this methodically:
+1. Ask me for any specific info you need (repro steps, env, recent changes) — only what's essential.
+2. Give your top 2–3 ranked hypotheses with reasoning.
+3. For the top hypothesis, tell me the single most informative thing to check or instrument next, and what each outcome would mean.
+4. Iterate with me until root cause is found, then propose the fix as a diff.
+
+Prefer narrowing the search space over guessing fixes.`
+  },
+  {
+    cat: "Everyday Speed",
+    title: "Scaffold Boilerplate",
+    usewhen: "Starting a new module/component in the team's standard shape.",
+    prompt: `Scaffold a new {component / service / module} called {name}, following the structure of existing ones in this repo.
+
+Steps:
+- First, find a representative existing example and summarize its file layout and conventions.
+- Generate the new one mirroring that: files, naming, wiring/registration, a placeholder test, and a TODO-marked stub for the actual logic.
+- Don't implement business logic — produce a correct, idiomatic skeleton that compiles/runs.
+
+List every file you created and where it was registered.`
+  },
+  {
+    cat: "Everyday Speed",
+    title: "Test Gap Analysis",
+    usewhen: "You want to know what's risky and untested before a release.",
+    prompt: `Analyze test coverage for {module or path} by reading the code and the existing tests (not just a coverage %).
+
+Report:
+- Untested or weakly tested behaviors, especially error paths and edge cases.
+- The 3–5 gaps that carry the most risk if they regress, and why.
+- For each high-risk gap, the specific test that should exist.
+
+Distinguish "untested but trivial" from "untested and dangerous." Prioritize ruthlessly — I want the few tests that matter most.`
+  }
+];
+
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+const cats = [...new Set(DATA.map(d => d.cat))];
+let activeCat = "All";
+let query = "";
+
+const filtersEl = document.getElementById('filters');
+["All", ...cats].forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (c === "All" ? ' active' : '');
+  b.textContent = c;
+  b.onclick = () => {
+    activeCat = c;
+    [...filtersEl.children].forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    render();
+  };
+  filtersEl.appendChild(b);
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  query = e.target.value.toLowerCase().trim();
+  render();
+});
+
+function highlightPlaceholders(text) {
+  const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.replace(/\{[^}]+\}/g, m => '<b>' + m + '</b>');
+}
+
+function render() {
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+  let shown = 0;
+
+  cats.forEach(cat => {
+    if (activeCat !== "All" && activeCat !== cat) return;
+    const items = DATA.filter(d => {
+      if (d.cat !== cat) return false;
+      if (!query) return true;
+      return (d.title + ' ' + d.usewhen + ' ' + d.prompt + ' ' + d.cat).toLowerCase().includes(query);
+    });
+    if (!items.length) return;
+
+    const sub = {
+      "Documentation & Knowledge": "Turn code into docs the whole team can read.",
+      "Code Quality & Consistency": "Catch problems and enforce house style automatically.",
+      "Everyday Speed": "Shave minutes off the things you do every day."
+    }[cat] || "";
+
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.innerHTML = `<div class="section-head"><h2>${cat}</h2><p>${sub}</p></div>`;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    items.forEach(d => {
+      shown++;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-top">
+          <h3>${d.title}</h3>
+          <span class="tag">${d.cat.split(' ')[0]}</span>
+        </div>
+        <div class="usewhen"><strong>Use when</strong>${d.usewhen}</div>
+        <div class="prompt-box">
+          <pre>${highlightPlaceholders(d.prompt)}</pre>
+          <button class="copy-btn">${ICON_COPY}<span>Copy prompt</span></button>
+        </div>`;
+      const btn = card.querySelector('.copy-btn');
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(d.prompt).then(() => {
+          btn.classList.add('copied');
+          btn.innerHTML = ICON_OK + '<span>Copied</span>';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = ICON_COPY + '<span>Copy prompt</span>';
+          }, 1700);
+        });
+      });
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    gallery.appendChild(sec);
+  });
+
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  document.getElementById('count').textContent = shown + ' / ' + DATA.length + ' prompts';
+}
+
+render();
+</script>
+</body>
+</html>
